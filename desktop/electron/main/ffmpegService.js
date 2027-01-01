@@ -64,7 +64,8 @@ export function buildFFmpegCommand(inputPath, outputPath, settings, formatArgs) 
   const vfFilters = []
 
   if (settings.resolution) {
-    vfFilters.push(`scale=${settings.resolution.replace(':', ':')}`)
+    const [w, h] = settings.resolution.split(':')
+    vfFilters.push(`scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2`)
   }
 
   if (settings.rotate) {

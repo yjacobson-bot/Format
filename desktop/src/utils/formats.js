@@ -121,7 +121,7 @@ export const AUDIO_FORMATS = [
   {
     id: 'amr', label: 'AMR', ext: 'amr', icon: '📱',
     description: 'Adaptive Multi-Rate (mobile)',
-    ffmpegArgs: ['-c:a', 'libopencore_amrnb', '-ar', '8000', '-ac', '1'],
+    ffmpegArgs: ['-c:a', 'amr_nb', '-ar', '8000', '-ac', '1'],
   },
   {
     id: 'aiff', label: 'AIFF', ext: 'aiff', icon: '🎵',
@@ -131,7 +131,7 @@ export const AUDIO_FORMATS = [
   {
     id: 'ape', label: 'APE', ext: 'ape', icon: '🎵',
     description: "Monkey's Audio - lossless",
-    ffmpegArgs: ['-c:a', 'ape'],
+    ffmpegArgs: ['-c:a', 'ape', '-compression_level', '2'],
   },
 ]
 
@@ -159,12 +159,12 @@ export const IMAGE_FORMATS = [
   {
     id: 'webp', label: 'WebP', ext: 'webp', icon: '🖼️',
     description: 'Modern web image format',
-    ffmpegArgs: ['-quality', '80'],
+    ffmpegArgs: ['-c:v', 'libwebp', '-quality', '80'],
   },
   {
     id: 'tiff', label: 'TIFF', ext: 'tiff', icon: '🖼️',
     description: 'Tagged Image File Format',
-    ffmpegArgs: ['-compression_algo', 'lzw'],
+    ffmpegArgs: [],
   },
   {
     id: 'ico', label: 'ICO', ext: 'ico', icon: '🖼️',
